@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mera Ration Search</title>
+</head>
+<body>
+  <h2>Mera Ration Search</h2>
+
+  <input id="ration" placeholder="Enter Ration Card Number">
+  <button onclick="searchRation()">Search</button>
+
+  <pre id="result"></pre>
+
+  <script>
+  function searchRation() {
+      const id = document.getElementById("ration").value;
+
+      fetch("proxy.php", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+              id: id,
+              idType: "R",
+              userName: "IMPDS",
+              token: "91f01a0a96c526d28e4d0c1189e80459",
+              sessionId: Date.now().toString()
+          })
+      })
+      .then(res => res.json())
+      .then(data => {
+          document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+      })
+      .catch(err => console.error(err));
+  }
+  </script>
+</body>
+</html>
